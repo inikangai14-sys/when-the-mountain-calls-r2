@@ -95,11 +95,13 @@ export function move(state, dx, dy) {
   spendTurns(state, 1);
   state.visited.add(regionAt(nx, ny));
   if (tile.kind === "storm" && !state.gear.cloak) {
+    // Every uncloaked storm step bites: the four trail tiles of the
+    // ridge cost 4 HP to force, so the cloak cache is the honest route.
     state.stormSteps += 1;
-    if (state.stormSteps % 3 === 0) {
-      hurt(state, 1, "the storm ridge, uncloaked");
-      say(state, "The storm ridge tears at you without a cloak (-1 HP).");
-    }
+    state.banner = "STORM RIDGE: no CLOAK, every step costs -1 HP. " +
+      "The cloak cache (&) waits in Region 7, west of here.";
+    hurt(state, 1, "the storm ridge, uncloaked");
+    say(state, "The storm ridge tears at you without a cloak (-1 HP).");
   }
   if (tile.kind === "gear") {
     for (const [name, spot] of Object.entries(GEAR_SPOTS))

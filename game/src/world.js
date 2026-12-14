@@ -76,7 +76,10 @@ export function buildWorld(seed) {
   for (let y = 0; y <= 7; y++) for (let x = 0; x <= 15; x++)  // needs lantern
     if (tiles[y * W + x].kind !== "peak") set(x, y, "dark");
   for (let y = 0; y <= 8; y++) for (let x = 28; x <= 31; x++) // storm: cloak
-    if (tiles[y * W + x].kind === "floor") set(x, y, "storm");
+    // The trail itself (y=3, x=28-31) is storm too, so the summit road
+    // cannot slip past the gate on carved trail tiles.
+    if (tiles[y * W + x].kind === "floor" || tiles[y * W + x].kind === "trail")
+      set(x, y, "storm");
   set(START.x, START.y, "gate");
   set(TARGET.x, TARGET.y, "target");
   set(CLUE_STONE.x, CLUE_STONE.y, "clue");

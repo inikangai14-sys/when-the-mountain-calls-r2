@@ -28,7 +28,8 @@ outcome is shown.
   you carry (free, if you found the right piece).
 - Gear found in the pass gates the danger: **rope** crosses the chasm
   (Region 5), **lantern** lights the dark hollow (Region 7), **cloak** tames
-  the storm ridge (Region 8).
+  the storm ridge (Region 8) — without it, every storm step on the summit
+  trail costs 1 HP and the ridge warns you by banner.
 - Finish the quest on the summit, then get home: a rockslide buries the old
   trail and the pine-ledge detour is the only way back. Reach the gate (`>`)
   to win; at HP 0 the mountain keeps you.

@@ -4,7 +4,7 @@
 import { W, H, floorGlyph, regionAt, regionName, GEAR_SPOTS } from "./world.js";
 import { choicesFor } from "./encounters.js";
 
-const CW = 852 / W, CH = 548 / H;
+const CW = 852 / W, CH = 536 / H;
 const $ = (id) => document.getElementById(id);
 
 function elevColor(e) {
@@ -60,7 +60,7 @@ export function drawMap(state, timeMs) {
   // Region borders + names: nine regions, readable at a glance.
   ctx.strokeStyle = "rgba(255,209,102,0.35)"; ctx.lineWidth = 1.5;
   for (let i = 1; i < 3; i++) {
-    ctx.beginPath(); ctx.moveTo(i * 16 * CW, 0); ctx.lineTo(i * 16 * CW, 548); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(i * 16 * CW, 0); ctx.lineTo(i * 16 * CW, 536); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(0, i * 9 * CH); ctx.lineTo(852, i * 9 * CH); ctx.stroke();
   }
   for (let r = 1; r <= 9; r++) {
@@ -105,7 +105,7 @@ export function drawMap(state, timeMs) {
   ctx.font = "13px 'DejaVu Sans Mono', monospace";
   for (let i = 0; i < 90; i++) {
     const sx = ((i * 173) % 852 + timeMs / 28 * (1 + (i % 3) * 0.4)) % 852;
-    const sy = ((i * 211) % 548 + timeMs / 16 * (1 + (i % 4) * 0.3)) % 548;
+    const sy = ((i * 211) % 536 + timeMs / 16 * (1 + (i % 4) * 0.3)) % 536;
     if (sy < 300 || i % 3 === 0) ctx.fillText("*", sx, sy);
   }
 }
