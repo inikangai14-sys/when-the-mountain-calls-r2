@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — ASCII Roguelike</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #070b16; color: #f2f5ff; font-family: "DejaVu Sans Mono", ui-monospace, monospace; overflow: hidden; }
+  #app { width: 1280px; height: 720px; margin: 0 auto; display: flex; flex-direction: column; background: #0b1020; }
+  header { height: 38px; display: flex; align-items: center; gap: 18px; padding: 0 14px; background: #131c33; border-bottom: 3px solid #ffd166; }
+  header h1 { font-size: 21px; letter-spacing: 1px; color: #ffd166; white-space: nowrap; }
+  header .keys { font-size: 14px; color: #c9d6ff; white-space: nowrap; }
+  header .keys b { color: #7ee0ff; }
+  main { display: flex; height: 548px; }
+  #mapwrap { position: relative; width: 852px; height: 548px; background: #0d1526; }
+  canvas { display: block; }
+  #banner { position: absolute; left: 12px; right: 12px; top: 10px; display: none; padding: 9px 14px;
+    background: rgba(90, 16, 16, 0.94); border: 2px solid #ff7b72; border-radius: 8px;
+    font-size: 17px; font-weight: bold; line-height: 1.25; color: #ffe9e7; }
+  #outcome { position: absolute; inset: 54px 90px; display: none; padding: 30px 38px; text-align: center;
+    background: rgba(8, 10, 24, 0.96); border: 3px solid #ff7b72; border-radius: 14px; }
+  #outcome.win { border-color: #8affa1; }
+  #outcome h2 { font-size: 34px; letter-spacing: 1px; margin-bottom: 12px; }
+  #outcome p { font-size: 18px; line-height: 1.45; color: #e6ecff; }
+  #outcome .stats { margin-top: 16px; font-size: 17px; color: #ffd166; line-height: 1.5; }
+  aside { width: 428px; height: 548px; padding: 10px 14px; background: #111a2f; border-left: 2px solid #2b3a5f;
+    font-size: 15px; line-height: 1.28; overflow: hidden; }
+  aside .row { display: flex; justify-content: space-between; gap: 10px; }
+  aside .lab { color: #93a7d9; }
+  aside b { color: #ffffff; }
+  .amber { color: #ffd166; } .cyan { color: #7ee0ff; } .green { color: #8affa1; } .red { color: #ff7b72; }
+  #questbox { margin: 7px 0; padding: 8px 10px; background: #1a2542; border-left: 5px solid #ffd166; border-radius: 6px; }
+  #questbox .q { font-size: 17px; font-weight: bold; color: #ffd166; }
+  #minimap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 7px 0; }
+  #minimap div { padding: 3px 2px; text-align: center; font-size: 12.5px; background: #1a2542; border: 1px solid #33477a; border-radius: 5px; color: #c9d6ff; }
+  #minimap div.here { background: #ffd166; color: #141414; font-weight: bold; border-color: #ffd166; }
+  #minimap div.done { border-color: #8affa1; color: #8affa1; }
+  #gear div { display: flex; justify-content: space-between; }
+  #log { margin-top: 7px; padding-top: 7px; border-top: 1px solid #2b3a5f; color: #dbe5ff; font-size: 14.5px; min-height: 58px; }
+  #encounter { height: 122px; padding: 7px 14px; background: #181126; border-top: 3px solid #b388ff; overflow: hidden; }
+  #encounter .title { font-size: 16.5px; font-weight: bold; color: #e3ccff; margin-bottom: 6px; white-space: nowrap; }
+  #choices { display: flex; gap: 10px; }
+  .choice { flex: 1; padding: 6px 10px; background: #241640; border: 2px solid #7c5cbf; border-radius: 8px; font-size: 15px; line-height: 1.25; }
+  .choice .k { color: #ffd166; font-weight: bold; font-size: 17px; }
+  .choice .cost { color: #ffb3ab; font-size: 14px; }
+  .choice .gain { color: #8affa1; font-size: 14px; }
+  footer { height: 12px; font-size: 10px; color: #5f71a3; padding: 0 14px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>WHEN THE MOUNTAIN CALLS</h1>
+    <div class="keys"><b>WASD / arrows</b> move a turn &nbsp; <b>1-4</b> choose &nbsp; <b>E</b> shout for an echo &nbsp; <b>R</b> new seed &nbsp; one @, nine regions, one quest</div>
+  </header>
+  <main>
+    <div id="mapwrap">
+      <canvas id="map" width="852" height="548"></canvas>
+      <div id="banner"></div>
+      <div id="outcome"></div>
+    </div>
+    <aside id="panel"></aside>
+  </main>
+  <section id="encounter"></section>
+  <footer>Original ASCII art drawn in code — no external assets. The Listening Pass: shout (E) and the echo returns a true bearing.</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
